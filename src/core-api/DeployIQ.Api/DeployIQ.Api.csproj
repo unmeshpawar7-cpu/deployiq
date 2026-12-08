@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\DeployIQ.Application\DeployIQ.Application.csproj" />
+    <ProjectReference Include="..\DeployIQ.Infrastructure\DeployIQ.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>
