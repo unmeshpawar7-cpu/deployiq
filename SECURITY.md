@@ -15,7 +15,9 @@ database schema and the CI workflows. The design-level threat model is in
 
 ## Practices
 
-- No secrets in the repository; push protection and Dependabot are enabled.
+- No secrets in the repository. Secret scanning with push protection, Dependabot alerts and
+  Dependabot version updates are on, and changes reach `main` through pull requests that pass
+  CI.
 - Only fictional seed data is used.
 - AI agents hold no write capability; writes require a single-use approval token
   ([ADR 0007](docs/adr/0007-mcp-for-tool-integration.md)).

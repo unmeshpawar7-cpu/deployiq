@@ -136,16 +136,23 @@ psql -v ON_ERROR_STOP=1 -f db/checks/rls-forced.sql -f db/checks/rls-isolation.s
 cd src/ai-service && pip install -e ".[dev]" && pytest
 
 # Web (Node 22+)
-cd src/web && npm install && npm test && npm run dev
+cd src/web && npm ci && npm test && npm run dev
 ```
 
 ## How this is built
 
-I use Claude (Anthropic's AI assistant) as a pair programmer. Commits it helped write carry a
-`Co-Authored-By` trailer. I set the requirements, choose the architecture and the AI boundaries,
-review every change, and record decisions in the ADRs; each ADR stays *Proposed* until I have
-reviewed and accepted it. Each sprint report states what was generated, what I changed and what I
-wrote by hand.
+I use Claude (Anthropic's AI assistant) as a pair programmer. In Sprint 1, Claude drafted the
+design documents, the ADRs and the empty projects from my requirements and committed them to this
+repository through the GitHub web editor. Those first commits carry no `Co-Authored-By` trailer,
+and many of their messages were filled in by GitHub's commit-message suggestions, so this note is
+the record of how they were made. I am reviewing that work in Sprint 1
+([#5](https://github.com/unmeshpawar7-cpu/deployiq/issues/5),
+[#6](https://github.com/unmeshpawar7-cpu/deployiq/issues/6)); each ADR stays *Proposed* until I
+have accepted or changed it.
+
+From here on, every change reaches `main` through a pull request that must pass CI, and commits
+Claude helps write carry a `Co-Authored-By` trailer. Each sprint report states what was
+generated, what I changed and what I wrote by hand.
 
 ## License
 
