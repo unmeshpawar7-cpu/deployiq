@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\DeployIQ.Domain\DeployIQ.Domain.csproj" />
+  </ItemGroup>
+</Project>
