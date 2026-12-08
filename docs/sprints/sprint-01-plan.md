@@ -22,7 +22,7 @@
 | 7 | ERD and `core` schema DDL with forced row-level security ([database.md](../database.md), [core-schema.sql](../../db/core-schema.sql)) | 3 h | Drafted; checks pass in CI |
 | 8 | OpenAPI 3.1 draft for Sprint 2 endpoints, linted in CI ([openapi.yaml](../../api/openapi.yaml)) | 3 h | Drafted; lint passes in CI |
 | 9 | Empty .NET, Python and React projects that build | 3 h | Done; all three build and test in CI |
-| 10 | CI for all projects, Dependabot, branch protection, push protection | 1 h | CI, Dependabot and push protection done; the `main` protection rule waits on the owner's GitHub sudo confirmation |
+| 10 | CI for all projects, Dependabot, branch protection, push protection | 1 h | Done: CI, Dependabot, push protection, and `main` protected (pull request plus five required checks) |
 | 11 | Seed-data specification ([seed-data.md](../seed-data.md)) | 2 h | Drafted |
 | 12 | Milestones and issues for Sprints 1 and 2 | 1 h | Done: 8 milestones, issues #5 to #15 |
 | 13 | Five-minute architecture walkthrough (recorded by the owner) and completion report | 1 h | Pending, due 22 Dec |
