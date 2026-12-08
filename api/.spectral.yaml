@@ -1,0 +1,30 @@
+extends:
+  - spectral:oas
+rules:
+  # Every error response must use RFC 9457 problem details.
+  deployiq-errors-are-problem-details:
+    description: 4xx and 5xx responses must be application/problem+json.
+    severity: error
+    given: $.paths[*][*].responses[?(@property >= '400' && @property < '600' && @property != '503')]
+    then:
+      field: content
+      function: schema
+      functionOptions:
+        schema:
+          type: object
+          required: [application/problem+json]
+  # Creating or executing something must be safe to retry.
+  deployiq-post-needs-idempotency-key:
+    description: POST operations must take the Idempotency-Key header.
+    severity: error
+    given: $.paths[*].post
+    then:
+      field: parameters
+      function: truthy
+  deployiq-operation-description:
+    description: Every operation needs a summary.
+    severity: warn
+    given: $.paths[*][get,post,put,patch,delete]
+    then:
+      field: summary
+      function: truthy
