@@ -1,6 +1,6 @@
 # 0002. One PostgreSQL database with pgvector
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-08
 - Decider: Unmesh Pawar
 
