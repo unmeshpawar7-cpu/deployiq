@@ -42,6 +42,20 @@ BEGIN
         NULL;  -- expected: the WITH CHECK policy rejected it
     END;
 
+    -- Control: the role may update its own row, so the rejection below comes from the policy,
+    -- not from a missing UPDATE grant or a row it cannot see.
+    UPDATE core.cases SET priority = 'High' WHERE title = 'Missing drawing';
+    GET DIAGNOSTICS n = ROW_COUNT;
+    IF n <> 1 THEN RAISE EXCEPTION 'Kestrel should update its own case, updated %', n; END IF;
+
+    BEGIN
+        UPDATE core.cases SET tenant_id = '22222222-2222-2222-2222-222222222222'
+        WHERE title = 'Missing drawing';
+        RAISE EXCEPTION 'Moving a case to another tenant was allowed';
+    EXCEPTION WHEN insufficient_privilege THEN
+        NULL;  -- expected: the WITH CHECK policy rejected the new tenant_id
+    END;
+
     RAISE NOTICE 'RLS isolation check passed';
 END
 $$;
