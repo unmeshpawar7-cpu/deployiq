@@ -111,6 +111,16 @@ erDiagram
    in code.
 4. Integration tests call every endpoint with a second tenant's ids and expect 404 (Sprint 2).
 
+## Users and memberships
+
+`core.users` is shared across tenants, so it has no `tenant_id`
+([ADR 0002](adr/0002-postgresql-with-pgvector.md)). `deployiq_app` can read only users who are
+members of the current tenant, and cannot write to `core.users` or `core.memberships`.
+
+Tenants, users and memberships are created by `deployiq_setup`, a role the API never uses. In
+development, [`db/seed/dev-users.sql`](../db/seed/dev-users.sql) runs as that role. A tenant admin
+flow is not designed yet.
+
 ## Audit log integrity
 
 `core.audit_events` is append-only for the application (INSERT and SELECT only). Each event stores
