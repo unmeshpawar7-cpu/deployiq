@@ -21,6 +21,8 @@ customer or employer data is used anywhere in this repository. Email domains use
 | Harbor | Sam T. | Requester |
 | Harbor | Mei L. | Operator |
 
+[`db/seed/dev-users.sql`](../db/seed/dev-users.sql) creates these tenants, users and memberships.
+
 ## Knowledge base documents (per tenant)
 
 | Document | Access roles | Contains |
