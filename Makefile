@@ -1,5 +1,5 @@
 # Common tasks. Each target matches a CI job.
-.PHONY: test test-core test-ai test-web lint-api check-db
+.PHONY: test test-core test-ai test-web lint-api check-db seed-dev
 
 test: test-core test-ai test-web lint-api
 
@@ -15,8 +15,13 @@ test-web:
 lint-api:
 	npx --yes @stoplight/spectral-cli@6 lint api/openapi.yaml --ruleset api/.spectral.yaml --fail-severity warn
 
-# Needs a PostgreSQL 16 database in the PG* environment variables.
+# Needs an empty PostgreSQL 16 database in the PG* environment variables.
 check-db:
 	psql -v ON_ERROR_STOP=1 -q -f db/core-schema.sql
 	psql -v ON_ERROR_STOP=1 -q -f db/checks/rls-forced.sql
 	psql -v ON_ERROR_STOP=1 -q -f db/checks/rls-isolation.sql
+	psql -v ON_ERROR_STOP=1 -q -f db/checks/rls-users.sql
+
+# Adds the fictional tenants and users from docs/seed-data.md. Safe to run again.
+seed-dev:
+	psql -v ON_ERROR_STOP=1 -q -f db/seed/dev-users.sql
