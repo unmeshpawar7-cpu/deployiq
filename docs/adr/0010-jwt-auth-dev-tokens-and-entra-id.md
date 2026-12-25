@@ -1,6 +1,6 @@
 # 0010. JWT bearer auth: dev tokens locally, Entra ID on Azure
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-08
 - Decider: Unmesh Pawar
 
