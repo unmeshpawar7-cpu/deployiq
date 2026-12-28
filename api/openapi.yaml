@@ -180,7 +180,9 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
-      description: Tenant id and roles come only from token claims, never from request bodies.
+      description: >-
+        The tenant id comes only from the token. Roles come from the user's membership in that
+        tenant. Neither is ever read from a request body.
   parameters:
     IdempotencyKey:
       name: Idempotency-Key

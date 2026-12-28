@@ -5,6 +5,7 @@
 -- Roles:
 --   deployiq_owner  owns the tables and runs migrations
 --   deployiq_app    runtime role used by the API: no ownership, no BYPASSRLS
+--   deployiq_setup  creates tenants, users and memberships; never used by the API
 -- Every transaction sets the tenant with:  SELECT set_config('app.tenant_id', '<uuid>', true);
 -- (the "true" makes it local to the transaction, so pooled connections never carry it over).
 
@@ -15,6 +16,9 @@ BEGIN
     END IF;
     IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'deployiq_app') THEN
         CREATE ROLE deployiq_app NOLOGIN NOBYPASSRLS;
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'deployiq_setup') THEN
+        CREATE ROLE deployiq_setup NOLOGIN NOBYPASSRLS;
     END IF;
 END
 $$;
@@ -211,6 +215,16 @@ BEGIN
 END
 $$;
 
+-- core.users is shared across tenants, so it has no tenant_id and needs its own rules (ADR 0002):
+-- a user is visible only through a membership in the current tenant.
+ALTER TABLE core.users ENABLE ROW LEVEL SECURITY;
+ALTER TABLE core.users FORCE ROW LEVEL SECURITY;
+CREATE POLICY member_read ON core.users FOR SELECT
+    USING (EXISTS (SELECT 1 FROM core.memberships m
+                   WHERE m.user_id = users.id AND m.tenant_id = core.current_tenant()));
+CREATE POLICY setup_read ON core.users FOR SELECT TO deployiq_setup USING (true);
+CREATE POLICY setup_insert ON core.users FOR INSERT TO deployiq_setup WITH CHECK (true);
+
 RESET ROLE;
 
 -- Runtime grants. The audit log is append-only for the application.
@@ -218,4 +232,11 @@ GRANT USAGE ON SCHEMA core TO deployiq_app;
 GRANT EXECUTE ON FUNCTION core.current_tenant() TO deployiq_app;
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA core TO deployiq_app;
 REVOKE UPDATE, DELETE ON core.audit_events FROM deployiq_app;
+-- Roles come from memberships (ADR 0010), so write access here would allow role escalation.
+REVOKE INSERT, UPDATE, DELETE ON core.users, core.memberships FROM deployiq_app;
 GRANT USAGE ON ALL SEQUENCES IN SCHEMA core TO deployiq_app;
+
+-- Setup grants: enough to add tenants, users and memberships, and nothing else.
+GRANT USAGE ON SCHEMA core TO deployiq_setup;
+GRANT EXECUTE ON FUNCTION core.current_tenant() TO deployiq_setup;
+GRANT SELECT, INSERT ON core.tenants, core.users, core.memberships TO deployiq_setup;
